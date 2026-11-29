@@ -1,5 +1,7 @@
 import SiteLayout from '../../components/SiteLayout';
-import VideoPageHeading from '../../components/VideoPageHeading';
-import Link from 'next/link';
-import VideoTeacherFilters from '../../components/VideoTeacherFilters';
-export default function Teachers(){return <SiteLayout><main className="ref-site"><VideoPageHeading eyebrow="OUR TEACHERS" title={<>Meet the <em>Teachers</em></>} description="Find an online Quran teacher who fits your course, age group and language preferences."/><section className="ref-section ref-pattern"><div className="container"><VideoTeacherFilters/></div></section><section className="ref-final"><div className="container"><h2>Find the Right Quran Teacher</h2><p>Tell us your learning preferences and we will help with the next steps.</p><Link className="ref-goldbtn" href="/free-trial">Start Free Trial</Link></div></section></main></SiteLayout>}
+import TeacherCatalog from '../../components/TeacherCatalog';
+export const metadata={title:'Teachers | Fatima Online Quran Academy'};
+export default function Teachers(){return <SiteLayout><main className="ref-site shot-page">
+ <section className="shot-teacher-hero"><div className="container"><div className="shot-breadcrumb">Home &nbsp; / &nbsp; <span>Teachers</span></div><span className="ref-mini">OUR SCHOLARS</span><h1>Meet the <em>Teachers</em></h1><p>Find the right online Quran teacher for your learning level, age group, course and language preferences.</p></div></section>
+ <section className="shot-section ref-pattern shot-teacher-list"><div className="container"><TeacherCatalog/></div></section>
+ </main></SiteLayout>}

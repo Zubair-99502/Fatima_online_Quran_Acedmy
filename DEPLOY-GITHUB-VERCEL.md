@@ -92,3 +92,19 @@ Ensure Atlas network rules allow your hosted Vercel functions to connect. Use a 
 - Stripe payments and signed webhooks work in test mode (only if configured)
 
 **Security:** The previous database/admin passwords appeared in a chat; rotate them before deploying. Do not send secret values in chat messages. Use Vercel's private environment variable controls.
+
+
+## Updating existing repository after the 29 November rebuild
+
+Your GitHub repository already exists: `https://github.com/Zubair-99502/Fatima_online_Quran_Acedmy`.
+
+For the easiest clean update: extract the ZIP, ensure the existing repository's `.git` folder remains in the project root (or re-clone your repo and copy the new source files into it), then from the repository root:
+
+```bash
+git status
+git add .
+git commit -m "Match Fatima Academy website pages to screenshots"
+git push origin main
+```
+
+Do **not** overwrite your existing repo history or force-push. Double-check `git status` before commit; do not add `.env.local`. Existing Vercel Git integration should pick up the new `main` commit. Save and rotate MongoDB and admin credentials in Vercel's project-level production environment variables.

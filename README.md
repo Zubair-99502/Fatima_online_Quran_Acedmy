@@ -36,7 +36,7 @@ See `DEPLOY-GITHUB-VERCEL.md` for detailed setup, environment variables, secrets
 
 ## QA and limitations
 
-See `QA-REPORT.md`. Source parsing, CSS parsing, local image checks and static layout preview passed. A full Next.js build, database integration, actual browser application and live deployment **have not been verified** because npm registry installation timed out in the coding environment. Final verification requires a working `npm install`, production build, browser testing and actual configured services.
+See `QA-REPORT.md`. Source JSX parsing, CSS parsing and local image checks passed for the 29 November rebuild. Full browser QA is still required. A full Next.js build, database integration, actual browser application and live deployment **have not been verified** because npm registry installation timed out in the coding environment. Final verification requires a working `npm install`, production build, browser testing and actual configured services.
 
 
 ## Homepage trust bar and gold statistic circles

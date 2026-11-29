@@ -1,32 +1,23 @@
-# Fatima Academy — Implementation and verification report
+# Fatima Online Quran Academy — 29 November 2026 QA Report
 
-## Source/version
-Based on the latest provided `Fatima-Academy-GitHub-Vercel-Ready.zip` code base. Improvements are included in this ZIP.
+## Verification completed
+- Screenshot-oriented public page rebuild checked against supplied reference captures and reference-video frames.
+- JSX/JavaScript transpilation parse: **66 files passed** (including pages and backend routes), no syntax diagnostics.
+- CSS PostCSS parser: **3 files passed**.
+- Relative imports checked: no missing local JS modules.
+- Local image URLs checked: all referenced paths found in `public/`.
+- `package.json` is at project ZIP root. `.gitignore` excludes `.env.local`, `.next`, `node_modules`, and `.vercel`.
+- Teachers' filters, course filtering tags and country/currency selection have state/callback implementations in the React components; app-level behavior still needs interactive browser QA.
 
-## Implemented in this version
-- Quraanic-inspired dark/gold public website and exact top-menu order: Home / Courses / Teachers / Testimonials / Pricing / About / Blog.
-- Desktop course + teacher dropdown menus with clickable and keyboard-focusable controls; responsive mobile nested menus.
-- Selectable PKR / USD / GBP / CAD / AED / SAR / AUD / EUR preference; persisted in browser localStorage and included in free-trial inquiries to MongoDB.
-- Quoted currency preference shown on pricing page; no fabricated live conversion or made-up tuition prices.
-- Working course carousel with arrow and swipe/scroll-snap controls.
-- Scroll-in card transitions with a reduced-motion fallback.
-- Local modest Islamic visuals converted to WebP (roughly 15 MB PNG assets -> under 1 MB WebP assets).
-- Existing Maxton-style dark admin and backend API routes preserved; Admin Login link already remains in footer.
-- Basic SEO metadata, `sitemap.xml`, `robots.txt`, app favicon and GitHub build workflow.
-- Archive has `package.json` at its ZIP root to avoid the earlier wrong-directory `npm install` error.
+## Not yet verified
+- Next.js production build: npm registry unavailable in the current runtime (`EAI_AGAIN`), so a real `npm run build` could not be run here.
+- Full interactive website on desktop and phone, browser accessibility, live MongoDB, protected admin APIs, payment processor, forms, and actual Vercel deployment have not been tested.
+- Screenshot exact/pixel-perfect parity is **not claimed**; no original Quraanic site assets, reviews, qualifications, or pricing were copied.
+- The reference video was reviewed visually through sampled frames; full speech-to-text analysis was not performed.
 
-## Checks performed in the coding environment
-- TypeScript parser / JSX transpilation smoke check: 55 JavaScript, JSX, and module files — no parse diagnostics.
-- CSS parser checked both stylesheets — no syntax errors.
-- Local image references all resolved to files in public folder.
-- Chromium static-style smoke preview at widths 390, 768, 1080 and 1390 pixels — no page-width overflow in the preview.
-- Archive integrity check performed before delivery.
-
-## Checks NOT completed
-- `npm install` from npm registry timed out in this environment, so **the real Next.js production build and end-to-end browser application were NOT verified**.
-- MongoDB forms, admin login data operations, Stripe Checkout and signed webhook require live or local service credentials and functional test accounts.
-- GitHub upload and Vercel deployment have **not** occurred; connect/authenticate those accounts and follow `DEPLOY-GITHUB-VERCEL.md`.
-- The uploaded reference videos' visual sequence was inspected, but a full transcription of the voice narration has **not** been verified in this environment. The confirmed visible designs and user-provided text requirements were used.
-
-## Security before live launch
-Rotate the previously shared MongoDB account password and admin password, create an independent 32+ character AUTH_SECRET, set a production MONGODB_URI and configure MongoDB Atlas access. Never commit `.env.local` or any secrets. Payments should remain off until a verified payment processor account and test-mode webhook check are complete.
+## Before publishing
+1. In the extracted folder, run `npm install`, `npm run build`, and `npm run dev`.
+2. Verify all links and teacher/course filters, country/currency dropdown and FAQs.
+3. Verify MongoDB connections and admin CRUD, form submission and authentication with rotated credentials.
+4. Ensure Stripe payment keys and configured webhooks are valid before accepting payments.
+5. Push source to GitHub; Vercel will build the new commit, with the correct environment variables on the project.
