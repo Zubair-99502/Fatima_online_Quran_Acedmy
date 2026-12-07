@@ -45,3 +45,11 @@ in `lib/homeTrustStats.js`. The reference site's student, teacher, country,
 years and rating figures are **not** included by default because those values
 are not yet verified for Fatima Online Quran Academy. Please replace only with
 confirmed academy figures and guarantees before public use.
+
+## Floating chat assistant (Dec 2026)
+
+The public pages include a blue/purple floating chat widget inspired by the provided reference: English and Roman Urdu, quick question chips, WhatsApp, chat history, and contact capture. The admin dashboard includes a protected **Chats** tab, and chatbot leads appear in the existing **Inquiries** tab.
+
+**Production requirements:** MongoDB and a 32+ character `AUTH_SECRET` (or `CHAT_SESSION_SECRET`). For real generative AI responses, add a private `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in Vercel Project → Settings → Environment Variables; **do not** prefix this key with `NEXT_PUBLIC_`. Without the key, chat history/inquiry capture and verified FAQ replies still work, but free-form AI generation will not. Read **CHATBOT-SETUP.md** for full setup, privacy, verification and tests.
+
+Before launch, review `lib/chatKnowledge.js` to confirm academy facts; no tuition or exact class schedule is invented. Chat history is retained up to 180 days in MongoDB; submitted inquiries remain as separate admin records. The chatbot is not an automatic WhatsApp sender: the WhatsApp link opens a conversation for the visitor.

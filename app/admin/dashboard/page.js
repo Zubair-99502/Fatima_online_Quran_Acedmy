@@ -10,6 +10,7 @@ import {
 const tabs = [
   { name: 'Overview', icon: LayoutDashboard },
   { name: 'Inquiries', icon: Inbox },
+  { name: 'Chats', icon: MessageCircle },
   { name: 'Teachers', icon: Users },
   { name: 'Students', icon: GraduationCap },
   { name: 'Payments', icon: CreditCard },
@@ -18,6 +19,7 @@ const tabs = [
 export default function Dashboard() {
   const [tab, setTab] = useState('Overview');
   const [items, setItems] = useState([]);
+  const [chats, setChats] = useState([]);
   const [teachers, setTeachers] = useState([]);
   const [students, setStudents] = useState([]);
   const [payments, setPayments] = useState([]);
@@ -38,6 +40,7 @@ export default function Dashboard() {
         fetch('/api/admin/teachers', { cache: 'no-store' }),
         fetch('/api/admin/students', { cache: 'no-store' }),
         fetch('/api/admin/payments', { cache: 'no-store' }),
+        fetch('/api/admin/chats', { cache: 'no-store' }),
       ]);
       if (responses.some(response => response.status === 401)) {
         router.replace('/admin/login');
@@ -46,11 +49,12 @@ export default function Dashboard() {
       if (responses.some(response => !response.ok)) {
         throw new Error('Could not load records. Check your MongoDB connection and try again.');
       }
-      const [inquiryData, teacherData, studentData, paymentData] = await Promise.all(responses.map(response => response.json()));
+      const [inquiryData, teacherData, studentData, paymentData, chatData] = await Promise.all(responses.map(response => response.json()));
       setItems(inquiryData.items || []);
       setTeachers(teacherData.items || []);
       setStudents(studentData.items || []);
       setPayments(paymentData.items || []);
+      setChats(chatData.items || []);
     } catch (err) {
       setError(err.message || 'Unable to load dashboard data.');
     } finally {
@@ -133,7 +137,7 @@ export default function Dashboard() {
     }
   }
 
-  const current = tab === 'Inquiries' ? items : tab === 'Teachers' ? teachers : tab === 'Payments' ? payments : students;
+  const current = tab === 'Inquiries' ? items : tab === 'Chats' ? chats : tab === 'Teachers' ? teachers : tab === 'Payments' ? payments : students;
   const filtered = useMemo(
     () => current.filter(item => JSON.stringify(item).toLowerCase().includes(search.toLowerCase())),
     [current, search]
@@ -205,7 +209,7 @@ export default function Dashboard() {
             <section className="fatima-panel fatima-table-panel"><div className="fatima-panel-header"><div><h2>Recent Inquiries</h2><p>Latest enquiries from families</p></div><button className="fatima-text-button" onClick={()=>setTab('Inquiries')}>View all <ArrowUpRight size={15}/></button></div><InquiryTable items={recent.slice(0,6)} loading={loading} onUpdate={updateInquiry}/></section>
           </> : <section className="fatima-panel fatima-table-panel"><div className="fatima-panel-header fatima-manage-heading"><div><h2>{tab} Records</h2><p>{filtered.length} result{filtered.length===1?'':'s'} found</p></div><div className="fatima-actions"><div className="fatima-search"><Search size={16}/><input aria-label="Filter records" placeholder="Search records" value={search} onChange={e=>setSearch(e.target.value)}/></div>{(tab==='Teachers'||tab==='Students')&&<button className="fatima-add-button" onClick={()=>setShowAdd(!showAdd)}><Plus size={16}/> Add {tab==='Teachers'?'teacher':'student'}</button>}</div></div>
             {showAdd&&(tab==='Teachers'||tab==='Students')&&<form onSubmit={addRecord} className="admin-add-form mb-5"><div className="flex justify-between items-center sm:col-span-2 lg:col-span-4"><b className="text-sm">New {tab==='Teachers'?'teacher':'student'}</b><button type="button" onClick={()=>setShowAdd(false)} aria-label="Close form"><X size={17}/></button></div><input className="input" name="name" required placeholder="Full name"/>{tab==='Teachers'?<><input className="input" name="title" placeholder="Role"/><input className="input" name="qualifications" placeholder="Qualifications"/></>:<><input className="input" name="parentName" placeholder="Parent name"/><input className="input" name="country" placeholder="Country"/><input className="input" name="course" placeholder="Course"/></>}<button disabled={saving} className="fatima-add-button">{saving?'Saving…':'Save record'}</button></form>}
-            {loading?<p className="fatima-empty">Loading records…</p>:tab==='Inquiries'?<InquiryTable items={filtered} loading={false} onUpdate={updateInquiry}/>:tab==='Teachers'?<SimpleTable items={filtered} columns={['name','title','qualifications','createdAt']} onDelete={deleteTeacher}/>:tab==='Students'?<StudentTable items={filtered} onUpdate={updateStudent}/>:<PaymentTable items={filtered}/>}
+            {loading?<p className="fatima-empty">Loading records…</p>:tab==='Inquiries'?<InquiryTable items={filtered} loading={false} onUpdate={updateInquiry}/>:tab==='Chats'?<ChatHistoryTable items={filtered}/>:tab==='Teachers'?<SimpleTable items={filtered} columns={['name','title','qualifications','createdAt']} onDelete={deleteTeacher}/>:tab==='Students'?<StudentTable items={filtered} onUpdate={updateStudent}/>:<PaymentTable items={filtered}/>}
             {!loading&&filtered.length===0&&<p className="fatima-empty">No records found.</p>}
           </section>}
           <p className="fatima-security">Private academy administrator workspace · Payment records verified through Stripe webhooks</p>
@@ -246,3 +250,16 @@ function ShieldCheckIcon() {
 }
 
 function PaymentTable({items}) {return <div className="table-wrap"><table><thead><tr><th>Customer</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>{items.map(x=><tr key={x._id}><td><b>{x.customerEmail||'—'}</b></td><td>{x.planName||'Academy fee'}</td><td>{x.currency?.toUpperCase()} {((x.amountTotal||0)/100).toFixed(2)}</td><td><span className={`fatima-payment-status ${x.status==='paid'?'is-paid':''}`}>{x.status}</span></td><td>{x.createdAt?new Date(x.createdAt).toLocaleDateString():'—'}</td></tr>)}</tbody></table></div>}
+
+function ChatHistoryTable({items}) {
+  if (!items.length) return <p className="fatima-empty">No chat conversations recorded yet.</p>;
+  return <div className="fatima-chat-history">
+    {items.map(chat=><details key={chat._id} className="fatima-chat-record">
+      <summary><span><MessageCircle size={17}/> {chat.lead?.name||'Website visitor'} {chat.lead&&<em>Lead saved</em>}</span><small>{chat.messages.length} messages · {new Date(chat.updatedAt).toLocaleString()}</small></summary>
+      <div className="fatima-chat-record-body">
+        {chat.lead&&<p className="fatima-chat-record-lead"><b>Contact:</b> {chat.lead.name} · {chat.lead.whatsapp}<br/><b>Inquiry:</b> {chat.lead.details}</p>}
+        {chat.messages.map(m=><div className={`fatima-chat-transcript ${m.role==='user'?'visitor':''}`} key={m.id}><strong>{m.role==='user'?'Visitor':m.role==='assistant'?'Chatbot':'System'}</strong><p>{m.text}</p></div>)}
+      </div>
+    </details>)}
+  </div>;
+}

@@ -1,6 +1,8 @@
 import './globals.css';
 import './site-polish.css';
 import './shot-reference.css';
+import './chat-widget.css';
+import './chat-admin.css';
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
 const siteUrl = /^https?:\/\//i.test(configuredSiteUrl) ? configuredSiteUrl : `https://${configuredSiteUrl}`;

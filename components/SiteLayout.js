@@ -1,3 +1,4 @@
+import AcademyChatWidget from './AcademyChatWidget';
 import Header from './Header';
 import Footer from './Footer';
 import FloatingWhatsApp from './FloatingWhatsApp';
@@ -10,5 +11,6 @@ export default function SiteLayout({children}) {
     {children}
     <Footer/>
     <FloatingWhatsApp/>
+    <AcademyChatWidget/>
   </>;
 }
