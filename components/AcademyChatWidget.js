@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Bot,Check,ChevronDown,Headphones,MessageCircle,Send,Trash2,X,ArrowUpRight,ShieldCheck,UserRound,LoaderCircle} from 'lucide-react';
 
-const WELCOME={id:'welcome',role:'assistant',text:'Assalamu alaikum! Welcome to Fatima Online Quran Academy. Ask me about courses, class timings, trial lessons or fees. Roman Urdu bhi chalegi!',createdAt:null};
+const WELCOME={id:'welcome',role:'assistant',text:'Assalamu alaikum! Welcome to Fatima Online Quran Academy. Ask me about courses, class timings, trial lessons or fees.',createdAt:null};
 const SUGGESTIONS=['Courses','Class timings','Free trial','Fees'];
 const WA='https://wa.me/923030535615?text='+encodeURIComponent('Assalamualaikum, I would like to ask about Fatima Online Quran Academy classes.');
 const requestJSON=async(url,options)=>{

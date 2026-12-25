@@ -1,0 +1,214 @@
+
+/* 25 Dec 2026 - Screenshot-led Home, Pricing and Testimonials refinements only.
+   Admin, chatbot, inquiry and currency JavaScript are unchanged. */
+:root { --fatima-ref-gold: #d2ad4d; --fatima-ref-dark: #0c0b11; --fatima-ref-card: #191722; }
+.fatima-reference-home { background:var(--fatima-ref-dark); }
+.fatima-reference-home .ref-section { padding-top:78px; padding-bottom:82px; }
+.fatima-reference-home .ref-mini { color:#d0ae50; font-weight:700; letter-spacing:.13em; }
+.fatima-reference-home .ref-center-heading h2,
+.fatima-reference-home .ref-title-row h2,
+.fatima-reference-home .fatima-featured-teacher-heading h2 {
+  color:#f7f0ea; font-family:Georgia,'Times New Roman',serif;
+  letter-spacing:-.035em;
+}
+.fatima-reference-home .ref-center-heading h2 span,
+.fatima-reference-home .ref-title-row h2 span,
+.fatima-reference-home .fatima-featured-teacher-heading h2 span,
+.fatima-reference-home .fatima-home-final h2 span { color:var(--fatima-ref-gold); }
+.fatima-home-hero {
+  background:
+    radial-gradient(ellipse at 49% 20%,rgba(45,36,65,.48),transparent 62%),
+    linear-gradient(165deg,#161322 0%,#0d0c14 88%);
+  min-height:415px;
+}
+.fatima-home-hero .ref-hero-inner { padding-top:58px; padding-bottom:48px; }
+.fatima-home-hero h1 { font-size:clamp(44px,5vw,77px);line-height:1.07; }
+.fatima-home-hero .ref-hero-sub { max-width:720px; }
+.fatima-home-courses { background:#0b0a10; }
+.fatima-home-courses .ref-title-row { align-items:end; margin-bottom:27px; }
+.fatima-home-courses .ref-title-row p { margin:12px 0 0;color:#aaa3ae;line-height:1.6;font-size:14px; }
+.fatima-home-course-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:21px;align-items:stretch;
+}
+.fatima-home-course-grid .shot-course-card {
+  min-width:0; height:100%; background:#1a1724;
+  border:1px solid #3b3443;border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 14px 32px #0002;
+}
+.fatima-home-course-grid .shot-course-image { min-height:172px; }
+.fatima-home-course-grid .shot-course-body {
+  display:flex;flex-direction:column;flex:1;min-height:235px;
+}
+.fatima-home-course-grid .shot-course-body > p { flex:1; }
+.fatima-home-course-grid .shot-course-footer {
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  gap:8px;flex-wrap:wrap;
+}
+.fatima-home-course-grid .shot-course-card:hover {
+  transform:translateY(-3px);border-color:#80653c;transition:transform .18s ease,border-color .18s ease;
+}
+.fatima-home-steps .ref-step { min-width:0; }
+.fatima-home-teachers { background:#100f18; }
+.fatima-featured-teacher-heading {
+  display:flex;align-items:end;justify-content:space-between;gap:25px;
+  flex-wrap:wrap;margin:63px 0 24px;
+}
+.fatima-featured-teacher-heading h2 { font-size:clamp(29px,3vw,44px);margin:7px 0 8px; }
+.fatima-featured-teacher-heading p { margin:0;font-size:14px;line-height:1.6;color:#aca3ae; }
+.fatima-home-teachers .shot-teacher-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fatima-home-trust { background:#0e0d14; }
+.fatima-home-trust-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;
+}
+.fatima-trust-card {
+  text-align:center;padding:29px 21px 25px;
+  background:#1a1827;border:1px solid #3a3240;
+  border-radius:11px;min-height:174px;
+}
+.fatima-trust-card svg { color:#dbb654;margin-bottom:12px; }
+.fatima-trust-card h3 { margin:0 0 7px;font-size:16px;font-weight:700;color:#f2eaf0; }
+.fatima-trust-card p { margin:0;font-size:12px;line-height:1.65;color:#a9a2b0; }
+.fatima-home-reviews,.fatima-home-ratings { background:#0d0c12; }
+.fatima-home-reviews .ref-center-heading p,
+.fatima-home-ratings .ref-center-heading p { max-width:720px;margin-left:auto;margin-right:auto; }
+.fatima-home-ratings { background:#101018; border-top:1px solid #322b3b; }
+.fatima-rating-pills { display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin:10px auto 31px; }
+.fatima-rating-pills span {
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #383242;border-radius:999px;padding:12px 17px;
+  background:#1c1927;color:#d4c9d6;font:600 12px/1.2 Arial,sans-serif;
+}
+.fatima-rating-pills svg { color:#cda842; }
+.fatima-reviews-link { display:inline-flex;align-items:center;justify-content:center;padding:12px 27px; }
+.fatima-home-final { padding:85px 0 !important; }
+.fatima-home-final h2 { margin:9px auto 17px;line-height:1.11; }
+.fatima-home-cta-buttons { display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:23px; }
+.fatima-home-cta-buttons .ref-outline,.fatima-home-cta-buttons .ref-goldbtn { padding:13px 25px; }
+
+/* Shared six-card reviews. Original reference quotes keep visible attribution. */
+.fatima-review-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px 20px;align-items:stretch;width:100%;margin:32px auto 0;
+}
+.fatima-review-card {
+  min-width:0;display:flex;flex-direction:column;
+  min-height:282px;padding:28px 26px 21px;
+  border:1px solid #383140;border-radius:14px;
+  background:#191722;color:#f2eaf1;box-shadow:0 8px 28px #0000002b;
+}
+.fatima-review-stars { color:#d9b34b;font:700 17px/1.1 Arial,sans-serif;letter-spacing:1.7px;margin:0 0 18px; }
+.fatima-reference-home .fatima-review-quote,
+.fatima-testimonials-page .fatima-review-quote {
+  margin:0 0 20px;flex:1;color:#bcb3bd;
+  font:italic 14px/1.7 Arial,Helvetica,sans-serif;
+}
+.fatima-review-footer {
+  display:flex;align-items:center;gap:12px;min-height:58px;
+  padding-top:15px;border-top:1px solid #342f3e;
+}
+.fatima-review-flag {
+  width:41px;height:41px;display:grid;place-items:center;flex:none;
+  background:#282434;border:1px solid #3b3448;border-radius:50%;font-size:20px;
+}
+.fatima-review-person { display:flex;flex-direction:column;gap:5px;min-width:0; }
+.fatima-review-person strong { color:#f8f2f4;font:700 13px/1.2 Arial,sans-serif; }
+.fatima-review-person small { color:#aba0b1;font:400 11px/1.35 Arial,sans-serif; }
+.fatima-review-source {
+  font:400 10px/1.45 Arial,sans-serif;
+  margin-top:11px;color:#c6a65b;opacity:.9;
+}
+.fatima-review-grid--compact .fatima-review-card { min-height:265px;padding:23px 21px 19px; }
+.fatima-review-grid--compact .fatima-review-quote { font-size:12px;line-height:1.62; }
+.fatima-home-reviews .ref-center-action,
+.fatima-home-ratings .ref-center-action { margin-top:31px; }
+
+/* Dedicated Testimonials screenshot: centered dark header, ivory body, blue CTA. */
+.fatima-testimonials-page { background:#101019;color:#f5edf0;min-height:65vh; }
+.fatima-testimonials-hero {
+  padding:46px 0 66px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#2a2537 0%,#1b1925 56%,#111119 100%);
+}
+.fatima-testimonial-breadcrumb {
+  display:flex;justify-content:center;align-items:center;gap:11px;
+  font-size:13px;color:#bdb3b5;margin-bottom:21px;
+}
+.fatima-testimonial-breadcrumb a:hover { color:#d6b251; }
+.fatima-testimonial-breadcrumb strong { color:#efe9e9;font-weight:500; }
+.fatima-testimonials-hero h1 {
+  font:700 clamp(39px,5vw,67px)/1.1 Georgia,'Times New Roman',serif;
+  color:#f7f1ef;letter-spacing:-.035em;margin:0 auto 15px;
+}
+.fatima-testimonials-page h1 em,
+.fatima-testimonials-page .fatima-testimonials-cta h2 em { font-style:normal;color:#d4aa40; }
+.fatima-testimonials-hero p {
+  font-size:15px;line-height:1.65;color:#a99eac;
+  max-width:740px;margin:0 auto;
+}
+.fatima-testimonials-numbers {
+  display:flex;align-items:center;justify-content:center;gap:50px;
+  flex-wrap:wrap;margin:27px auto 0;
+}
+.fatima-testimonials-numbers div { display:flex;flex-direction:column;gap:5px; }
+.fatima-testimonials-numbers strong { font:700 27px/1.1 Arial,sans-serif;color:#d2a844; }
+.fatima-testimonials-numbers span { font-size:12px;color:#a69ba7; }
+.fatima-testimonials-list { padding:53px 0 75px;background:#f4f0e9;color:#1e2c42; }
+.fatima-testimonials-list .container { width:min(1140px,calc(100% - 48px)); }
+.fatima-testimonials-disclosure {
+  margin:0 auto 24px;max-width:860px;text-align:center;
+  color:#746a5e;font:400 12px/1.6 Arial,sans-serif;
+}
+.fatima-testimonials-list .fatima-review-grid { margin-top:0;gap:23px 20px; }
+.fatima-review-grid--light .fatima-review-card {
+  min-height:320px;border-radius:11px;
+  border:1px solid #e9e5e2;background:#fff;
+  box-shadow:0 4px 7px #1b142118;color:#27314a;padding:31px 24px 24px;
+}
+.fatima-testimonials-page .fatima-review-grid--light .fatima-review-quote {
+  color:#34405a;font:normal 14px/1.7 Arial,sans-serif;
+}
+.fatima-review-grid--light .fatima-review-footer { border-top-color:#ececec; }
+.fatima-review-grid--light .fatima-review-person strong { color:#202d44; }
+.fatima-review-grid--light .fatima-review-person small { color:#748096; }
+.fatima-review-grid--light .fatima-review-flag { background:#f7ecce;border-color:#edd69b; }
+.fatima-review-grid--light .fatima-review-source { color:#8c6e27; }
+.fatima-testimonials-cta {
+  text-align:center;padding:78px 0 83px;
+  background:linear-gradient(118deg,#0f2949,#183959 65%,#112a47);
+}
+.fatima-testimonials-cta h2 {
+  margin:0 auto 15px;
+  color:#fff;font:700 clamp(34px,4vw,48px)/1.15 Georgia,'Times New Roman',serif;
+}
+.fatima-testimonials-cta p { max-width:695px;margin:0 auto;color:#b5c6d1;line-height:1.7;font-size:14px; }
+.fatima-testimonials-actions { display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin-top:28px; }
+.fatima-testimonials-actions a { min-width:148px;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:8px;font-weight:700;font-size:13px; }
+.fatima-testimonials-wa { background:#0e9d55;color:#fff !important; }
+.fatima-testimonials-wa:hover { background:#087e43; }
+
+@media(max-width:1000px) {
+  .fatima-home-course-grid,.fatima-home-trust-grid,.fatima-review-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fatima-home-teachers .shot-teacher-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fatima-home-course-grid .shot-course-image { min-height:140px; }
+}
+@media(max-width:650px) {
+  .fatima-reference-home .ref-section { padding-top:56px;padding-bottom:60px; }
+  .fatima-home-hero { min-height:0; }
+  .fatima-home-hero .ref-hero-inner { padding:62px 0 54px; }
+  .fatima-home-course-grid,.fatima-home-trust-grid,.fatima-review-grid,
+  .fatima-home-teachers .shot-teacher-grid { grid-template-columns:1fr; }
+  .fatima-home-courses .ref-title-row,.fatima-featured-teacher-heading { align-items:start; }
+  .fatima-review-card { min-height:0;padding:25px 20px 20px; }
+  .fatima-review-grid--light .fatima-review-card { min-height:0;padding:26px 20px 22px; }
+  .fatima-review-grid--compact .fatima-review-card { min-height:0; }
+  .fatima-rating-pills span { padding:10px 12px;font-size:11px; }
+  .fatima-testimonials-hero { padding:45px 0 52px; }
+  .fatima-testimonials-numbers { gap:24px; }
+  .fatima-testimonials-hero p { font-size:13px; }
+  .fatima-testimonials-list { padding:38px 0 57px; }
+  .fatima-testimonials-list .container { width:min(100% - 30px,480px); }
+  .fatima-testimonials-cta { padding:57px 0 62px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .fatima-home-course-grid .shot-course-card { transition:none; }
+}

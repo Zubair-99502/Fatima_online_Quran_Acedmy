@@ -47,7 +47,7 @@ const process=[
   ['Begin learning','Start your classes once your enrollment is confirmed.'],
 ];
 const strengths=['One-to-one lesson enquiries','Qualified teacher matching','Flexible lesson times','Noorani Qaida','Quran Reading','Tajweed lessons','Hifz & revision','Arabic learning','Islamic Studies'];
-const regions=['Pakistan · PKR','United States · USD','United Kingdom · GBP','Canada · CAD','United Arab Emirates · AED','Saudi Arabia · SAR','Australia · AUD','Europe · EUR'];
+const regions=['United States · USD','United Kingdom · GBP','Canada · CAD','United Arab Emirates · AED','Australia · AUD','Pakistan · PKR','Europe · EUR','Nigeria · NGN','Malaysia · MYR','Germany · EUR','Saudi Arabia · SAR','Indonesia · IDR','Philippines · PHP','India · INR'];
 
 export default function Pricing(){
   return <SiteLayout>

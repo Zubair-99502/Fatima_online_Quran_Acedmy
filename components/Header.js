@@ -21,12 +21,12 @@ const teacherLinks = [
   ['Apply to Teach →', '/contact'],
 ];
 const currencies = [
-  { country: 'PK', currency: 'PKR', flag: '🇵🇰', label: 'Pakistan' },
   { country: 'US', currency: 'USD', flag: '🇺🇸', label: 'United States' },
   { country: 'GB', currency: 'GBP', flag: '🇬🇧', label: 'United Kingdom' },
   { country: 'CA', currency: 'CAD', flag: '🇨🇦', label: 'Canada' },
   { country: 'AE', currency: 'AED', flag: '🇦🇪', label: 'United Arab Emirates' },
   { country: 'AU', currency: 'AUD', flag: '🇦🇺', label: 'Australia' },
+  { country: 'PK', currency: 'PKR', flag: '🇵🇰', label: 'Pakistan' },
   { country: 'EU', currency: 'EUR', flag: '🇪🇺', label: 'European Union' },
   { country: 'NG', currency: 'NGN', flag: '🇳🇬', label: 'Nigeria' },
   { country: 'MY', currency: 'MYR', flag: '🇲🇾', label: 'Malaysia' },
@@ -57,13 +57,13 @@ function CurrencyPicker({ value, onChange, open, onToggle, onClose, mobile = fal
     <div className={`ref-currency-wrap ${mobile ? 'is-mobile' : ''}`}>
       <button type="button" className="ref-currency" aria-label={`Currency preference ${current.currency}. Choose currency`}
         aria-haspopup="listbox" aria-expanded={open} onClick={onToggle}>
-        <span className="ref-flag">{current.flag}</span><span>{current.country} · {current.currency}</span><ChevronDown size={15} aria-hidden="true" />
+        <span className="ref-flag">{current.flag}</span><span className="ref-currency-current">{current.country} · {current.currency}</span><ChevronDown size={15} aria-hidden="true" />
       </button>
       {open && <div className="ref-currency-menu" role="listbox" aria-label="Currency preference">
         <div className="ref-currency-menu-heading">Select your country & currency</div>
         {currencies.map(item => <button type="button" role="option" aria-selected={item.country === value}
           key={item.country} onClick={() => { onChange(item.country); onClose(); }}>
-          <span className="ref-flag">{item.flag}</span><span>{item.country} · {item.currency}<small>{item.label}</small></span>
+          <span className="ref-flag" aria-hidden="true">{item.flag}</span><span>{item.country} · {item.currency}<small>{item.label}</small></span>
           {item.country === value && <Check size={16} aria-hidden="true" />}
         </button>)}
         <p className="ref-currency-note">Currency selection is saved for your fee inquiry. Fees are confirmed by the academy.</p>
@@ -79,7 +79,7 @@ export default function Header() {
   const [desktopMenu, setDesktopMenu] = useState(null);
   const [desktopCurrencyOpen, setDesktopCurrencyOpen] = useState(false);
   const [mobileCurrencyOpen, setMobileCurrencyOpen] = useState(false);
-  const [currency, setCurrency] = useState('PK');
+  const [currency, setCurrency] = useState('US');
   const root = useRef(null);
 
   useEffect(() => {
@@ -115,8 +115,8 @@ export default function Header() {
     try {
       const choice = currencies.find(item => item.country === value);
       window.localStorage.setItem('fatima-country', value);
-      window.localStorage.setItem('fatima-currency', choice?.currency || 'PKR');
-      window.dispatchEvent(new CustomEvent('fatima:currency-change', { detail: currencies.find(item => item.country === value)?.currency || 'PKR' }));
+      window.localStorage.setItem('fatima-currency', choice?.currency || 'USD');
+      window.dispatchEvent(new CustomEvent('fatima:currency-change', { detail: currencies.find(item => item.country === value)?.currency || 'USD' }));
     } catch (_) { /* temporary selection still works */ }
   }
   function toggleDesktopMenu(name) { setDesktopMenu(name); setDesktopCurrencyOpen(false); }

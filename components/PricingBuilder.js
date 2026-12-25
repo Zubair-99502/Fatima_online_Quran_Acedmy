@@ -2,6 +2,7 @@
 
 import {useEffect, useMemo, useState} from 'react';
 import Link from 'next/link';
+import CurrencyRateInfo from './CurrencyRateInfo';
 import {ArrowRight, CalendarDays, Check, Clock3, Globe2, Minus, Plus, ShieldCheck, Users} from 'lucide-react';
 
 const weeklyOptions = [
@@ -10,10 +11,10 @@ const weeklyOptions = [
   {label:'5 days', value:5},
 ];
 const durationOptions=[30,60];
-const currencyNames={PKR:'Pakistan · PKR',USD:'United States · USD',GBP:'United Kingdom · GBP',CAD:'Canada · CAD',AED:'UAE · AED',SAR:'Saudi Arabia · SAR',AUD:'Australia · AUD',EUR:'Europe · EUR'};
+const currencyNames={USD:'United States · USD',GBP:'United Kingdom · GBP',CAD:'Canada · CAD',AED:'UAE · AED',AUD:'Australia · AUD',PKR:'Pakistan · PKR',EUR:'Europe / Germany · EUR',NGN:'Nigeria · NGN',MYR:'Malaysia · MYR',SAR:'Saudi Arabia · SAR',IDR:'Indonesia · IDR',PHP:'Philippines · PHP',INR:'India · INR'};
 
 function usePreferredCurrency(){
-  const [currency,setCurrency]=useState('PKR');
+  const [currency,setCurrency]=useState('USD');
   useEffect(()=>{
     try {
       const saved=window.localStorage.getItem('fatima-currency');
@@ -98,7 +99,8 @@ export default function PricingBuilder(){
           <li><ShieldCheck size={16}/> Fees confirmed before enrollment</li>
         </ul>
         <Link className="ref-goldbtn pricing-package-cta" href={trialLink}>Start Free Trial <ArrowRight size={16} aria-hidden="true"/></Link>
-        <p className="pricing-package-fineprint">No automatic currency conversion or unverified prices are shown.</p>
+        <p className="pricing-package-fineprint">A confirmed tuition amount is required before a currency-specific price can be calculated.</p>
+        <CurrencyRateInfo/>
       </div>
     </div>
     <p className="pricing-builder-help">Have a different schedule in mind? <a href="https://wa.me/923030535615" target="_blank" rel="noopener noreferrer">Ask about a custom plan on WhatsApp →</a></p>

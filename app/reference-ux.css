@@ -1,0 +1,367 @@
+/* 23 Dec 2026: screenshot-aligned dark/gold selector, WhatsApp and review cards.
+   Loaded last so the older theme and pricing styles stay intact. */
+
+/* ---- Dark, compact country/currency menu like the supplied reference ---- */
+.ref-header .ref-currency-wrap { isolation:isolate; z-index:215; }
+.ref-header .ref-currency {
+  min-width:136px;
+  background:#201d2b;
+  border:1px solid #76643b;
+  border-radius:999px;
+  color:#ebe4e8;
+  gap:8px;
+  padding:9px 12px;
+  min-height:39px;
+  justify-content:center;
+  font:600 12px/1.2 Arial,Helvetica,sans-serif;
+  box-shadow:0 0 0 1px #0e0b15 inset;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.ref-header .ref-currency:hover,
+.ref-header .ref-currency:focus-visible,
+.ref-header .ref-currency[aria-expanded="true"] {
+  background:#282337;
+  border-color:#c9a64e;
+  box-shadow:0 0 0 2px #c9a64e17;
+}
+.ref-header .ref-currency .ref-flag {font-size:16px;flex:none}
+.ref-header .ref-currency svg {color:#d8b754;flex:none;}
+.ref-header .ref-currency-menu {
+  position:absolute;
+  top:calc(100% + 1px);
+  right:0;
+  width:136px;
+  max-width:calc(100vw - 22px);
+  max-height:min(432px,70vh);
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:0;
+  border-radius:0 0 2px 2px;
+  background:#191622;
+  border:1px solid #5c5068;
+  box-shadow:0 18px 28px #000a;
+  z-index:501;
+  scrollbar-width:thin;
+  scrollbar-color:#554c60 #191622;
+}
+.ref-header .ref-currency-menu::-webkit-scrollbar{width:7px}
+.ref-header .ref-currency-menu::-webkit-scrollbar-thumb{background:#554c60}
+.ref-header .ref-currency-menu-heading,
+.ref-header .ref-currency-note,
+.ref-header .ref-currency-menu button .ref-flag,
+.ref-header .ref-currency-menu button small,
+.ref-header .ref-currency-menu button svg{display:none}
+.ref-header .ref-currency-menu button,
+.ref-header .ref-currency-menu button:hover,
+.ref-header .ref-currency-menu button:focus-visible {
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:29px;
+  padding:6px 5px;
+  margin:0;
+  border:0;border-radius:0;
+  color:#f1edf5;
+  font:600 12px/1.15 Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+  text-align:center;
+}
+.ref-header .ref-currency-menu button {background:transparent;}
+.ref-header .ref-currency-menu button>span:nth-child(2) {display:block;flex:unset;}
+.ref-header .ref-currency-menu button:hover,
+.ref-header .ref-currency-menu button:focus-visible {
+  background:#30334f;
+  color:#fff;
+}
+.ref-header .ref-currency-menu button[aria-selected="true"] {
+  background:#196fcb;color:#fff;
+}
+.ref-header .ref-currency-wrap.is-mobile {z-index:2}
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu {
+  left:0;right:auto;position:relative;top:4px;
+  width:100%;max-height:230px;border-radius:7px;
+}
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu button {justify-content:flex-start;padding-left:18px}
+
+/* ---- Small official-style WhatsApp brand icon on a circular green control ---- */
+body .floating-whatsapp.fatima-wa-circle{
+  position:fixed;
+  right:max(20px,env(safe-area-inset-right));
+  bottom:max(19px,env(safe-area-inset-bottom));
+  display:grid !important;
+  place-items:center;
+  width:57px;height:57px;
+  padding:0;
+  min-width:57px;min-height:57px;
+  border-radius:50%;
+  background:#23aa7d;
+  border:1px solid #0c8e68;
+  color:#fff;
+  box-shadow:0 5px 17px #080e17a3,0 0 0 1px #ffffff10 inset;
+  font-size:unset;
+  z-index:1100;
+  text-decoration:none;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+body .floating-whatsapp.fatima-wa-circle:hover,
+body .floating-whatsapp.fatima-wa-circle:focus-visible{
+  transform:translateY(-3px);
+  color:#fff;
+  background:#1dba84;
+  box-shadow:0 8px 24px #071b14a3,0 0 0 2px #89f8cc40;
+}
+body .floating-whatsapp.fatima-wa-circle:focus-visible{outline:2px solid #f2d47b;outline-offset:3px}
+body .floating-whatsapp.fatima-wa-circle .fatima-whatsapp-mark{display:block;width:33px;height:33px;color:#fff;fill:currentColor;flex:none}
+body:has(.academy-chat--open) .floating-whatsapp.fatima-wa-circle{display:grid !important}
+.fatima-back-to-top{
+  position:fixed;right:max(28px,calc(env(safe-area-inset-right) + 8px));
+  bottom:max(87px,calc(env(safe-area-inset-bottom) + 68px));
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:#322d24;
+  color:#d9b753;
+  border:1px solid #877137;
+  box-shadow:0 3px 12px #0008;
+  cursor:pointer;z-index:1090;
+  transition:background .18s ease,transform .18s ease;
+}
+.fatima-back-to-top:hover,.fatima-back-to-top:focus-visible{
+  background:#403823;transform:translateY(-2px);outline-offset:3px;
+}
+
+/* Chatbot is retained and anchored left so it does not cover WhatsApp / back-to-top. */
+body .academy-chat {left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(18px,env(safe-area-inset-bottom));}
+body .academy-chat .academy-chat-launcher {margin-left:0}
+
+/* ---- Homepage: 3 x 2 dark-gold testimonial preview cards ---- */
+.ref-site .reference-home-reviews {
+  background:#0e0d12;
+  padding-top:82px;
+  padding-bottom:76px;
+}
+.ref-site .reference-reviews-heading h2{color:#f5eee5}
+.ref-site .reference-reviews-heading p{max-width:650px;margin-left:auto;margin-right:auto;color:#aaa5b3}
+.reference-review-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:23px 22px;
+  width:100%;
+  margin:31px auto 0;
+  align-items:stretch;
+}
+.reference-review-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:305px;
+  padding:29px 25px 20px;
+  background:#191722;
+  border:1px solid #322d40;
+  border-radius:15px;
+  color:#f2eaf0;
+  box-shadow:0 7px 18px #00000020;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.reference-review-card:hover{
+  border-color:#65513c;
+  box-shadow:0 9px 24px #0005;
+  transform:translateY(-3px);
+}
+.reference-review-stars{
+  font:700 17px/1.2 Arial,Helvetica,sans-serif;
+  letter-spacing:1px;
+  color:#d0a641;
+  margin-bottom:17px;
+}
+.ref-site .reference-review-card .reference-review-copy{
+  flex:1;
+  font:italic 14px/1.78 Arial,Helvetica,sans-serif;
+  color:#b6aeb9;
+  margin:0 0 20px;
+}
+.reference-review-author{
+  display:flex;align-items:center;gap:11px;
+  border-top:1px solid #302b3a;
+  padding-top:14px;
+  min-height:59px;
+}
+.reference-review-avatar {
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  flex:none;
+  border:1px solid #343044;
+  border-radius:50%;
+  background:#292435;
+  font:19px/1.1 Arial,Helvetica,sans-serif;
+}
+.reference-review-byline{display:flex;flex-direction:column;min-width:0;gap:4px;}
+.reference-review-byline strong {
+  color:#f0e9eb;font:700 13px/1.2 Arial,Helvetica,sans-serif;
+}
+.reference-review-byline small{
+  display:block;color:#a69cac;font:400 11px/1.35 Arial,Helvetica,sans-serif;
+}
+.reference-review-demo{
+  display:block;
+  margin-top:12px;
+  color:#998c9f;
+  font:400 9px/1.3 Arial,Helvetica,sans-serif;
+  letter-spacing:.015em;
+}
+.reference-review-action{margin-top:37px}
+.reference-review-button{padding:14px 30px;min-width:148px;border-radius:999px}
+.reference-review-button span{font-size:16px}
+
+/* ---- Testimonial destination: same six dark cards, actual navigation ---- */
+.ref-site.reference-testimonials-page{
+  background:#0d0c13;
+  color:#efe8ea;
+  min-height:65vh;
+}
+.reference-testimonials-page .reference-testimonials-hero{
+  padding:60px 0 68px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#292332 0%,#17151e 62%,#111016 100%);
+  border-bottom:1px solid #312b3d;
+}
+.reference-testimonials-page .reference-testimonials-hero h1{
+  color:#f6efe4;font-size:clamp(43px,5.2vw,66px);
+  margin:15px auto 15px;
+}
+.reference-testimonials-page .reference-testimonials-hero h1 em,
+.reference-testimonials-page .reference-testimonials-cta h2 em{font-style:normal;color:#d2af4f}
+.reference-testimonials-page .reference-testimonials-hero p{
+  max-width:650px;margin:0 auto;color:#b8aebc;line-height:1.8;
+}
+.reference-testimonials-page .shot-breadcrumb,
+.reference-testimonials-page .shot-breadcrumb a{color:#c4b6c3;text-decoration:none}
+.reference-testimonials-page .shot-breadcrumb a:hover{color:#e2c064}
+.reference-testimonials-body{padding:35px 0 85px;background:#0e0d13}
+.reference-review-status{
+  max-width:760px;
+  margin:0 auto;
+  color:#c1b4bf;
+  background:#231d29;
+  border:1px solid #594a42;
+  border-radius:9px;
+  padding:12px 16px;
+  font:400 12px/1.6 Arial,Helvetica,sans-serif;
+  text-align:center;
+}
+.reference-testimonials-body .reference-review-grid{margin-top:34px}
+.reference-testimonials-cta{
+  background:linear-gradient(130deg,#171727,#1a1725 56%,#2a2026);
+  border-top:1px solid #413340;
+  padding:80px 0 85px;
+  text-align:center;
+}
+.reference-testimonials-cta h2{
+  color:#f3ede8;margin:13px auto;
+  font-size:clamp(34px,4.5vw,51px);
+}
+.reference-testimonials-cta p{
+  max-width:620px;margin:0 auto;color:#b8aeba;line-height:1.75;
+}
+.reference-testimonials-actions{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:14px;
+  margin:27px auto 0;
+}
+.reference-testimonials-actions a{padding:14px 25px;border-radius:999px}
+
+@media(max-width:1000px){
+  .reference-review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .reference-review-card{min-height:290px}
+}
+@media(max-width:650px){
+  .ref-site .reference-home-reviews{padding-top:58px;padding-bottom:58px}
+  .reference-review-grid{grid-template-columns:1fr;gap:14px}
+  .reference-review-card{min-height:255px;padding:24px 21px 18px}
+  .reference-review-stars{margin-bottom:12px}
+  body .floating-whatsapp.fatima-wa-circle {
+    right:max(15px,env(safe-area-inset-right));
+    bottom:max(17px,env(safe-area-inset-bottom));
+    width:54px;height:54px;min-width:54px;min-height:54px;
+  }
+  .fatima-back-to-top{
+    right:max(21px,calc(env(safe-area-inset-right) + 6px));
+    bottom:max(85px,calc(env(safe-area-inset-bottom) + 68px));
+    width:42px;height:42px;
+  }
+  body .academy-chat{left:max(9px,env(safe-area-inset-left));right:auto;bottom:max(11px,env(safe-area-inset-bottom))}
+  .reference-testimonials-page .reference-testimonials-hero{padding:45px 0 53px}
+  .reference-testimonials-body{padding-bottom:57px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reference-review-card,body .floating-whatsapp.fatima-wa-circle,.fatima-back-to-top{transition:none}
+}
+
+
+/* 23 Dec refinement: screenshot-locked selector dimensions & exact 14-row menu. */
+.ref-header .ref-currency-wrap:not(.is-mobile){width:136px;flex:0 0 136px;}
+.ref-header .ref-currency,
+.ref-header .ref-currency-wrap.is-mobile .ref-currency{
+  box-sizing:border-box !important;
+  width:136px !important; min-width:136px !important; max-width:136px !important;
+  height:39px !important; min-height:39px !important; max-height:39px !important;
+  padding:0 10px !important; gap:6px !important;
+  justify-content:space-between !important;
+  white-space:nowrap; overflow:hidden;
+  background:#211e2b;border:1px solid #8a723e;border-radius:999px;
+  color:#f1edf5;font:600 12px/1 Arial,Helvetica,sans-serif;
+}
+.ref-header .ref-currency-current{flex:1;min-width:0;white-space:nowrap;text-align:center;letter-spacing:0;font-size:12px;}
+.ref-header .ref-currency .ref-flag{font-size:17px;line-height:1}
+.ref-header .ref-currency svg{width:13px;height:13px;flex:none;color:#d9b65c}
+.ref-header .ref-currency-menu,
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu{
+  box-sizing:border-box !important;
+  position:absolute !important;top:calc(100% + 1px) !important;
+  right:0 !important;left:auto !important;
+  width:136px !important;min-width:136px !important;max-width:136px !important;
+  max-height:min(430px,calc(100dvh - 85px));overflow:auto;
+  padding:0 !important;border-radius:0 0 2px 2px;
+  border:1px solid #6b5e7c;background:#1a1725;
+  z-index:500;
+}
+.ref-header .ref-currency-menu button,
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu button{
+  box-sizing:border-box;min-height:28px;height:28px !important;padding:0 6px !important;
+  justify-content:center !important;font:600 12px/1 Arial,Helvetica,sans-serif;
+  background:transparent;color:#eeeaf7;border-radius:0;margin:0;
+}
+.ref-header .ref-currency-menu button[aria-selected=true],
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu button[aria-selected=true]{background:#166fd0 !important;color:white !important}
+.ref-header .ref-currency-menu button:hover,
+.ref-header .ref-currency-menu button:focus-visible{background:#343047 !important;color:white}
+.ref-header .ref-currency-menu button[aria-selected=true]:hover{background:#166fd0 !important}
+.ref-header .ref-currency-menu-heading,.ref-header .ref-currency-note{display:none!important}
+.ref-header .ref-currency-wrap.is-mobile{width:136px;flex:0 0 136px;}
+/* Last request keeps chat widget AND the dedicated WhatsApp button.
+   Chat occupies original bottom-right launcher position; WhatsApp sits directly above. */
+body .academy-chat,body .academy-chat:not(.is-mobile){
+  left:auto !important;right:max(20px,env(safe-area-inset-right)) !important;
+  bottom:max(19px,env(safe-area-inset-bottom)) !important;
+  z-index:2000;
+}
+body .academy-chat .academy-chat-launcher{margin-left:auto !important}
+body .floating-whatsapp.fatima-wa-circle{
+  right:max(20px,env(safe-area-inset-right));
+  bottom:max(99px,calc(env(safe-area-inset-bottom) + 80px)) !important;
+  z-index:1090;
+}
+body .fatima-back-to-top{
+  bottom:max(167px,calc(env(safe-area-inset-bottom) + 148px)) !important;
+  z-index:1080;
+}
+body:has(.academy-chat--open) .floating-whatsapp.fatima-wa-circle,
+body:has(.academy-chat--open) .fatima-back-to-top{display:none !important}
+.fatima-rate-info{margin:13px auto 0;max-width:630px;font-size:11px;line-height:1.55;color:#bcb3bd;text-align:center;}
+.fatima-rate-info span{color:#a8a0ac}
+@media(max-width:650px){
+  body .academy-chat{right:max(15px,env(safe-area-inset-right)) !important;bottom:max(17px,env(safe-area-inset-bottom)) !important;left:auto !important}
+  body .floating-whatsapp.fatima-wa-circle{right:max(15px,env(safe-area-inset-right));bottom:max(91px,calc(env(safe-area-inset-bottom) + 74px)) !important}
+  body .fatima-back-to-top{bottom:max(157px,calc(env(safe-area-inset-bottom) + 140px)) !important}
+  .ref-header .ref-currency-wrap.is-mobile .ref-currency-menu{max-height:min(430px,calc(100dvh - 170px))}
+}
+
+/* On small screens the menu stays below the control and the navigation can scroll it. */
+.ref-header .ref-currency-wrap.is-mobile .ref-currency-menu{position:relative !important;left:0 !important;right:auto !important;top:1px !important;margin-bottom:6px}

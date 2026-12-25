@@ -1,0 +1,23 @@
+FATIMA ONLINE QURAN ACADEMY - STRICT REFERENCE UPDATE (23 DEC 2026)
+
+This ZIP contains the COMPLETE existing website source plus screenshot-based fixes.
+
+1. Extract all to a new folder on your PC.
+2. Open CMD in the folder containing package.json.
+3. Run each command separately:
+
+   npm install
+   npm run dev
+
+4. Open http://localhost:3000
+5. Verify desktop and mobile selector, homepage reviews, chat and WhatsApp.
+6. For the production build: npm run build
+
+IMPORTANT
+- No real testimonials were provided; the six cards are visibly marked as demo layouts. Add genuine, approved review data at lib/customerReviews.js.
+- Country selector is exactly 136 by 39 CSS px; the 136px dropdown contains the 14 requested options, selected blue, default USD for new visitors. LocalStorage saves visitor selection.
+- Dynamic daily currency reference rates have server-side fallback, but there are no fixed academy tuition amounts in current source. Only confirmed actual prices can be converted. Never treat conversion estimates as confirmed bills.
+- Your latest note requested BOTH chat widget and WhatsApp button: chat is bottom-right, WhatsApp above; Back to top above both. Chat hides other buttons while open.
+- Configure private .env.local using .env.example; do not upload secrets to GitHub.
+- This environment could parse project sources but could not install npm dependencies or run the full Next.js build because npmjs.org DNS access failed. Run npm install and npm run build locally before deployment.
+- Detailed release notes: REFERENCE-UPDATE-23DEC2026.md

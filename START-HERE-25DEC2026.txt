@@ -1,0 +1,58 @@
+FATIMA ONLINE QURAN ACADEMY - 25 DEC 2026 HOME / PRICING / TESTIMONIALS UPDATE
+================================================================================
+
+Project base:
+  Fatima-Academy-Complete-Website-UI-Final-23Dec2026.zip
+
+Pages changed:
+  app/page.js                  Reference section order and styling, six courses,
+                               featured teacher area, trust cards, two review sections,
+                               gold CTA and Home banner text.
+  app/testimonials/page.js     Dark centered hero, light ivory review panel with
+                               six white cards, blue CTA, responsive layout.
+  app/pricing/page.js          Preserved unchanged from 23 Dec base to avoid damaging
+                               the existing pricing calculator/quote process.
+
+Shared design:
+  app/reference-25dec.css      New scoped CSS for these pages.
+  app/layout.js                Imports new scoped stylesheet.
+  components/ReviewCards.js    Six screenshot-based reference cards.
+  lib/referenceReviews.js      Quotes, names, countries, flags transcribed from the
+                               Quraanic Academy reference screenshot.
+
+IMPORTANT: TESTIMONIAL ORIGIN
+  The six reviews and names in the screenshot are Quraanic Academy material, NOT
+  verified Fatima Online Quran Academy reviews.
+  The UI labels this source visibly. Never present the quotes as Fatima's own
+  student feedback without actual authorization and truthful attribution.
+  Once real, approved Fatima testimonials are available, add them to
+  lib/customerReviews.js; real testimonials take precedence.
+
+Preserved:
+  All other page components, navbar selector, 14 currency options, quote currency
+  storage, API routes, login, admin dashboard, MongoDB, compact chatbot,
+  floating WhatsApp button, back-to-top and existing images.
+
+LOCAL SETUP (run from the extracted folder in CMD):
+  npm install
+  npm run build
+  npm run dev
+  Open http://localhost:3000, /testimonials and /pricing.
+
+LIVE ENVIRONMENT:
+  Copy .env.example to .env.local (or .env when you intentionally use it).
+  Fill values privately: ADMIN_EMAIL, ADMIN_PASSWORD, AUTH_SECRET,
+  MONGODB_URI, OPENAI_API_KEY (if intelligent chat enabled).
+  Do NOT commit .env or .env.local to GitHub.
+  MongoDB user credentials, Atlas network access and correct URL must be valid.
+  Previously disclosed passwords should be rotated before use.
+
+QA COMPLETED HERE:
+  ZIP files and internal paths verified.
+  83 JS and JSX modules parsed using TypeScript JSX parser: PASS.
+  Internal relative imports: PASS.
+  Review-card data count: 6 / six source references and disclosed attribution.
+  Existing Pricing source: unchanged.
+  The full Next.js npm build was NOT run in this environment because
+  installed node_modules / npm package cache are unavailable. Run npm install
+  and npm run build locally before pushing to GitHub or deploying to Vercel.
