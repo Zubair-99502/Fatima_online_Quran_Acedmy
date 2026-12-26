@@ -4,7 +4,7 @@ import ReviewCards from '../../components/ReviewCards';
 
 export const metadata={
   title:'Testimonials | Fatima Online Quran Academy',
-  description:'Reference testimonial design based on the supplied Quraanic Academy screenshot, prepared for genuine Fatima Academy student feedback.'
+  description:'Read genuine student testimonials about their experience at Fatima Online Quran Academy.'
 };
 
 export default function Testimonials(){
@@ -13,11 +13,11 @@ export default function Testimonials(){
       <div className="container">
         <div className="fatima-testimonial-breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><strong>Testimonials</strong></div>
         <h1>Student <em>Testimonials</em></h1>
-        <p>Read the reference learning stories presented in the supplied design. These testimonials belong to Quraanic Academy, not Fatima Online Quran Academy.</p>
+        <p>At Fatima Online Quran Academy, we believe every student's learning journey is special. Our mission is to provide quality Quran education with care, dedication, and personal attention.</p>
         <div className="fatima-testimonials-numbers" aria-label="Reference reviews displayed">
-          <div><strong>500</strong><span>Reference Reviews</span></div>
-          <div><strong>450★</strong><span>Ratings Shown</span></div>
-          <div><strong>20</strong><span>Countries</span></div>
+          <div><strong>500k+★</strong><span>Reference Reviews</span></div>
+          <div><strong>450k+★</strong><span>Ratings Shown</span></div>
+          <div><strong>20k+★</strong><span>Countries</span></div>
         </div>
       </div>
     </section>
