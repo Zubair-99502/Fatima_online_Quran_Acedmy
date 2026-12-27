@@ -173,3 +173,10 @@ body .floating-whatsapp{bottom:max(78px,calc(env(safe-area-inset-bottom) + 64px)
 }
 @media(max-height:550px){.academy-chat-window{height:min(430px,calc(100dvh - 66px))}.academy-chat-footnote{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.academy-chat-window,.academy-chat-launcher{animation:none;transition:none}}
+
+/* Voice enhancement: original launcher, header, quick actions and layout untouched. */
+.academy-chat-input-wrap .academy-chat-mic{width:30px;height:32px;background:#e6e1fd;color:#5938b7;border:1px solid #d8cef9;border-radius:10px;flex:none;display:grid;place-items:center;padding:4px}
+.academy-chat-input-wrap .academy-chat-mic:hover{background:#d4c7ff;color:#421d97}
+.academy-chat-input-wrap .academy-chat-mic--active{background:#f3d0e8;color:#a11f73;box-shadow:0 0 0 2px #e66db027}
+.academy-chat-voice-indicator{font-size:10px;line-height:1.35;padding:6px 5px;color:#5231a9;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.academy-chat-voice-indicator span{color:#79708f;font-size:9px}

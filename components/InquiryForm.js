@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';import {CheckCircle2,LoaderCircle} from 'lucide-react';
-export default function InquiryForm({defaultType='Free Trial',initialValues={}}){const [form,setForm]=useState({EnteryourName:'',email:'',phone:'',country:'',studentAge:'',course:'Noorani Qaida',learningFor:'Child',frequency:'Not sure',teacherPreference:'No preference',preferredTime:'',type:defaultType,message:'',currencyPreference:'USD',...initialValues});const [state,setState]=useState('idle');const [error,setError]=useState('');
+export default function InquiryForm({defaultType='Free Trial',initialValues={}}){const [form,setForm]=useState({parentName:'',email:'',phone:'',country:'',studentAge:'',course:'Noorani Qaida',learningFor:'Child',frequency:'Not sure',teacherPreference:'No preference',preferredTime:'',type:defaultType,message:'',currencyPreference:'USD',...initialValues});const [state,setState]=useState('idle');const [error,setError]=useState('');
 useEffect(()=>{
   function updateCurrency(value){
     if(['USD','GBP','CAD','AED','AUD','PKR','EUR','NGN','MYR','SAR','IDR','PHP','INR'].includes(value)) setForm(current=>({...current,currencyPreference:value}));

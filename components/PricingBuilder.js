@@ -5,13 +5,7 @@ import Link from 'next/link';
 import CurrencyRateInfo from './CurrencyRateInfo';
 import {ArrowRight, CalendarDays, Check, Clock3, Globe2, Minus, Plus, ShieldCheck, Users} from 'lucide-react';
 
-const weeklyOptions = [
-  {label:'2 days', value:2},
-  {label:'3 days', value:3},
-  {label:'5 days', value:5},
-];
-const durationOptions=[30,60];
-const currencyNames={USD:'United States · USD',GBP:'United Kingdom · GBP',CAD:'Canada · CAD',AED:'UAE · AED',AUD:'Australia · AUD',PKR:'Pakistan · PKR',EUR:'Europe / Germany · EUR',NGN:'Nigeria · NGN',MYR:'Malaysia · MYR',SAR:'Saudi Arabia · SAR',IDR:'Indonesia · IDR',PHP:'Philippines · PHP',INR:'India · INR'};
+import {weeklyOptions,durationOptions,currencyNames,minStudents,maxStudents} from '../lib/academyPricing';
 
 function usePreferredCurrency(){
   const [currency,setCurrency]=useState('USD');
@@ -65,9 +59,9 @@ export default function PricingBuilder(){
       <div className="pricing-control">
         <span className="pricing-control-label" id="pricing-students-label">NUMBER OF STUDENTS</span>
         <div className="pricing-stepper" role="group" aria-labelledby="pricing-students-label">
-          <button type="button" aria-label="Remove a student" disabled={students<=1} onClick={()=>setStudents(n=>Math.max(1,n-1))}><Minus size={17}/></button>
+          <button type="button" aria-label="Remove a student" disabled={students<=minStudents} onClick={()=>setStudents(n=>Math.max(minStudents,n-1))}><Minus size={17}/></button>
           <output aria-live="polite" aria-atomic="true">{students}</output>
-          <button type="button" aria-label="Add a student" disabled={students>=6} onClick={()=>setStudents(n=>Math.min(6,n+1))}><Plus size={17}/></button>
+          <button type="button" aria-label="Add a student" disabled={students>=maxStudents} onClick={()=>setStudents(n=>Math.min(maxStudents,n+1))}><Plus size={17}/></button>
         </div>
       </div>
       <p className="pricing-control-note">Choose the schedule that suits your family. We will confirm teacher availability and the exact monthly tuition before enrollment. Changing the currency in the navbar updates your quote preference.</p>

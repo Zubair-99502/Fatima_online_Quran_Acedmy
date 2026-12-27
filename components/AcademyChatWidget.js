@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {Bot,Check,ChevronDown,Headphones,MessageCircle,Send,Trash2,X,ArrowUpRight,ShieldCheck,UserRound,LoaderCircle} from 'lucide-react';
+import {Bot,Check,ChevronDown,Headphones,MessageCircle,Send,Trash2,X,ArrowUpRight,ShieldCheck,UserRound,LoaderCircle,Mic,MicOff} from 'lucide-react';
 
 const WELCOME={id:'welcome',role:'assistant',text:'Assalamu alaikum! Welcome to Fatima Online Quran Academy. Ask me about courses, class timings, trial lessons or fees.',createdAt:null};
 const SUGGESTIONS=['Courses','Class timings','Free trial','Fees'];
@@ -33,6 +33,13 @@ export default function AcademyChatWidget(){
   const [clearing,setClearing]=useState(false);
   const scrollRef=useRef(null);
   const inputRef=useRef(null);
+  // The existing widget owns the same message list in both voice and text modes.
+  const [voiceState,setVoiceState]=useState('off');
+  const voiceRef=useRef(null);
+  const voiceStartingRef=useRef(false);
+  const voiceTimerRef=useRef(null);
+  const voiceTranscriptIdsRef=useRef(new Set());
+  const transcriptQueueRef=useRef(Promise.resolve());
 
   useEffect(()=>{
     if(!open||loaded)return;
@@ -49,8 +56,104 @@ export default function AcademyChatWidget(){
   },[open,loaded]);
   useEffect(()=>{if(open)scrollRef.current?.scrollTo({top:scrollRef.current.scrollHeight,behavior:'smooth'});},[messages,open,showLead,sending]);
   useEffect(()=>{if(open && !showLead)inputRef.current?.focus();},[open,showLead]);
+  // A closed chat, lead form, or removed component must release the microphone.
+  useEffect(()=>{if(!open||showLead)stopVoice();},[open,showLead]);
+  useEffect(()=>()=>stopVoice(),[]);
+
+  function stopVoice(){
+    clearTimeout(voiceTimerRef.current);
+    voiceTimerRef.current=null;
+    voiceStartingRef.current=false;
+    const session=voiceRef.current;
+    voiceRef.current=null;
+    try{session?.channel?.close();}catch(_){}
+    try{session?.pc?.close();}catch(_){}
+    try{session?.stream?.getTracks().forEach(track=>track.stop());}catch(_){}
+    try{if(session?.audio){session.audio.pause();session.audio.srcObject=null;}}catch(_){}
+    setVoiceState('off');
+  }
+
+  function addVoiceTranscript(role,text,itemId){
+    const clean=typeof text==='string'?text.trim().slice(0,900):'';
+    if(!clean)return;
+    const id=`voice-${role}-${itemId||Date.now()}`;
+    if(voiceTranscriptIdsRef.current.has(id))return;
+    voiceTranscriptIdsRef.current.add(id);
+    setMessages(old=>[...old,{id,role,text:clean,createdAt:new Date().toISOString()}]);
+    // Same MongoDB chat collection, same visitor cookie. On failure, retain on-screen
+    // transcript and explicitly warn that refresh may not preserve it.
+    transcriptQueueRef.current=transcriptQueueRef.current.catch(()=>{}).then(async()=>{
+      const response=await fetch('/api/chat/voice/transcript',{
+        method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({role,text:clean})
+      });
+      if(!response.ok)throw new Error('Voice transcript not saved');
+    }).catch(()=>setWarning('Voice transcript is visible here but could not be saved.'));
+  }
+
+  function handleVoiceEvent(raw){
+    let event;
+    try{event=JSON.parse(raw);}catch{return;}
+    if(event.type==='error'){
+      setError(event.error?.message||'Voice service encountered an error.');
+      return;
+    }
+    if(event.type==='conversation.item.input_audio_transcription.completed'){
+      addVoiceTranscript('user',event.transcript,event.item_id);
+    }
+    if(event.type==='response.output_audio_transcript.done'){
+      addVoiceTranscript('assistant',event.transcript,`${event.item_id||event.response_id}-${event.content_index??0}`);
+    }
+  }
+
+  async function startVoice(){
+    if(voiceStartingRef.current||voiceRef.current||!loaded||sending||showLead)return;
+    voiceStartingRef.current=true;
+    setVoiceState('connecting');setError('');
+    let stream,pc,audio,channel;
+    try{
+      if(!navigator.mediaDevices?.getUserMedia||typeof RTCPeerConnection==='undefined')
+        throw new Error('Voice requires a supported browser with microphone access over HTTPS or localhost.');
+      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+      if(!voiceStartingRef.current){stream.getTracks().forEach(t=>t.stop());return;}
+      pc=new RTCPeerConnection();
+      audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;
+      pc.ontrack=e=>{audio.srcObject=e.streams[0];audio.play().catch(()=>setError('Audio playback was blocked. Check browser sound permissions.'));};
+      stream.getTracks().forEach(track=>pc.addTrack(track,stream));
+      channel=pc.createDataChannel('oai-events');
+      channel.onmessage=e=>handleVoiceEvent(e.data);
+      channel.onopen=()=>{if(voiceRef.current?.pc===pc)setVoiceState('active');};
+      channel.onclose=()=>{if(voiceRef.current?.pc===pc)stopVoice();};
+      pc.onconnectionstatechange=()=>{if(['failed','disconnected','closed'].includes(pc.connectionState)&&voiceRef.current?.pc===pc)stopVoice();};
+      voiceRef.current={stream,pc,audio,channel};
+      const offer=await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      const reply=await fetch('/api/chat/voice',{
+        method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':'application/sdp'},body:offer.sdp
+      });
+      if(!reply.ok){
+        const body=await reply.json().catch(()=>({}));
+        throw new Error(body.error||'Unable to start voice conversation.');
+      }
+      const sdp=await reply.text();
+      if(voiceRef.current?.pc!==pc)return;
+      await pc.setRemoteDescription({type:'answer',sdp});
+      // Client-side safeguard against accidentally leaving a long, billable session open.
+      voiceTimerRef.current=setTimeout(()=>{setWarning('Voice session ended after 3 minutes. Tap the mic to start another.');stopVoice();},180000);
+    }catch(err){
+      if(voiceStartingRef.current)setError(err?.message||'Microphone could not start.');
+      if(voiceRef.current?.pc===pc)stopVoice();
+      else {try{stream?.getTracks().forEach(t=>t.stop());pc?.close();}catch(_){}}
+    }finally{voiceStartingRef.current=false;}
+  }
+
+  function toggleVoice(){if(voiceState!=='off'||voiceRef.current||voiceStartingRef.current)stopVoice();else startVoice();}
+
 
   async function sendMessage(text){
+    if(voiceRef.current)stopVoice();
     const content=(text||draft).trim();
     if(!content||!loaded||sending||showLead||content.length>900)return;
     const temp={id:`pending-${Date.now()}`,role:'user',text:content,createdAt:new Date().toISOString()};
@@ -76,7 +179,7 @@ export default function AcademyChatWidget(){
   }
   async function clearChat(){
     if(clearing||sending||leadSending)return;
-    setClearing(true);setError('');
+    stopVoice();setClearing(true);setError('');
     try{
       if(storageAvailable) await requestJSON('/api/chat',{method:'DELETE'});
       setMessages([WELCOME]);setLeadSaved(false);setNeedsLead(false);setShowLead(false);setDraft('');setDetails('');setName('');setWhatsapp('');setConsent(false);
@@ -97,7 +200,7 @@ export default function AcademyChatWidget(){
         {warning&&<div className="academy-chat-notice" role="status"><span>{warning}</span><button type="button" onClick={()=>{setLoaded(false);setWarning('');}} title="Retry connection">Retry</button></div>}
         {messages.map(m=><div key={m.id} className={`academy-chat-msg academy-chat-msg--${m.role}`}>
           {m.role==='assistant'&&<span className="academy-chat-avatar" aria-hidden="true"><Bot size={17}/></span>}
-          <div className="academy-chat-bubble"><span>{m.text}</span>{m.createdAt&&<time>{new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time>}</div>
+          <div className="academy-chat-bubble"><span dir="auto">{m.text}</span>{m.createdAt&&<time>{new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time>}</div>
           {m.role==='user'&&<span className="academy-chat-user" aria-hidden="true"><UserRound size={15}/></span>}
         </div>)}
         {sending&&<div className="academy-chat-msg academy-chat-msg--assistant"><span className="academy-chat-avatar"><Bot size={17}/></span><div className="academy-chat-bubble academy-chat-typing" aria-label="Replying"><span/><span/><span/></div></div>}
@@ -115,7 +218,8 @@ export default function AcademyChatWidget(){
         <label className="academy-chat-check"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> I agree to share these details with the academy for a reply.</label>
         <button className="academy-chat-submit" type="submit" disabled={leadSending}>{leadSending?<><LoaderCircle size={16} className="academy-chat-spin"/> Saving...</>:<><Send size={16}/> Submit inquiry</>}</button>
       </form>:<form className="academy-chat-compose" onSubmit={e=>{e.preventDefault();sendMessage(draft);}}>
-        <label className="academy-chat-input-wrap"><span className="sr-only">Type your message</span><input ref={inputRef} autoComplete="off" aria-label="Type a chat message" maxLength={900} placeholder="Type your message here..." value={draft} onChange={e=>setDraft(e.target.value)} disabled={!loaded||sending}/><button type="submit" disabled={!draft.trim()||!loaded||sending} aria-label="Send message"><Send size={20}/></button></label>
+        {voiceState!=='off'&&<div className="academy-chat-voice-indicator" role="status">{voiceState==='active'?'Listening • Speak English, Urdu or Arabic':'Connecting microphone…'} <span>Tap mic to stop</span></div>}
+        <label className="academy-chat-input-wrap"><span className="sr-only">Type your message</span><input ref={inputRef} autoComplete="off" aria-label="Type a chat message" maxLength={900} placeholder="Type your message here..." value={draft} onChange={e=>setDraft(e.target.value)} disabled={!loaded||sending}/><button type="button" className={`academy-chat-mic ${voiceState!=='off'?'academy-chat-mic--active':''}`} onClick={toggleVoice} disabled={!loaded||sending} aria-label={voiceState==='off'?'Start voice chat':'Stop voice chat'} title={voiceState==='off'?'Speak in English, Urdu or Arabic':'Stop voice chat'}>{voiceState==='connecting'?<LoaderCircle size={18} className="academy-chat-spin"/>:voiceState==='active'?<MicOff size={18}/>:<Mic size={18}/>}</button><button type="submit" disabled={!draft.trim()||!loaded||sending} aria-label="Send message"><Send size={20}/></button></label>
       </form>}
       {error&&<div className="academy-chat-error" role="alert">{error}</div>}
       <div className="academy-chat-footnote"><ShieldCheck size={12}/><span>{storageAvailable?'Chats can be saved up to 180 days. Do not share sensitive data.':'Chat not saved. Please use WhatsApp for inquiries.'}</span><a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={12}/></a></div>
